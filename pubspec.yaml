@@ -86,3 +86,8 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+flutter_assets:
+  assets_path: Assets/Images
+  output_path: lib\Core\utils
+  filename: app_assets.dart
+  field_prefix:
