@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:news/Models/category_model.dart';
 
 class CategoryWidgetRight extends StatelessWidget {
-  const CategoryWidgetRight({super.key, required this.category});
+  const CategoryWidgetRight({
+    super.key,
+    required this.category,
+    required this.isDark,
+  });
   final CategoryModel category;
+  final bool isDark;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -11,7 +16,7 @@ class CategoryWidgetRight extends StatelessWidget {
       height: 194,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        color: Color(0xff1c1c1c),
+        color: isDark ? Colors.white : Color(0xff1c1c1c),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,7 +42,7 @@ class CategoryWidgetRight extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: isDark ? Colors.black : Colors.white,
                       ),
                     ),
                   ),
@@ -65,8 +70,12 @@ class CategoryWidgetRight extends StatelessWidget {
                         top: -4,
                         child: IconButton.filled(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: Colors.black,
+                            backgroundColor: isDark
+                                ? Colors.black
+                                : Colors.white,
+                            foregroundColor: isDark
+                                ? Colors.white
+                                : Colors.black,
                           ),
                           onPressed: () {},
                           icon: Icon(Icons.arrow_forward_ios, size: 18),
@@ -85,8 +94,13 @@ class CategoryWidgetRight extends StatelessWidget {
 }
 
 class CategoryWidgetLeft extends StatelessWidget {
-  const CategoryWidgetLeft({super.key, required this.category});
+  const CategoryWidgetLeft({
+    super.key,
+    required this.category,
+    required this.isDark,
+  });
   final CategoryModel category;
+  final bool isDark;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -94,7 +108,7 @@ class CategoryWidgetLeft extends StatelessWidget {
       height: 194,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        color: Color(0xff1c1c1c),
+        color: isDark ? Colors.white : Color(0xff1c1c1c),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -113,7 +127,7 @@ class CategoryWidgetLeft extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: isDark ? Colors.black : Colors.white,
                     ),
                   ),
                   SizedBox(height: 40),
@@ -141,8 +155,12 @@ class CategoryWidgetLeft extends StatelessWidget {
                         top: -4,
                         child: IconButton.filled(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: Colors.black,
+                            backgroundColor: isDark
+                                ? Colors.black
+                                : Colors.white,
+                            foregroundColor: isDark
+                                ? Colors.white
+                                : Colors.black,
                           ),
                           onPressed: () {},
                           icon: Icon(Icons.arrow_back_ios, size: 18),

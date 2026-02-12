@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news/Core/Helper/app_helper.dart';
 import 'package:news/Core/utils/app_styles.dart';
+import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
 import 'package:news/Features/Home/Widgets/build_home.dart';
 import 'package:news/Features/Home/Widgets/category_widget.dart';
+import 'package:news/Features/Home/news_view.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -10,8 +13,10 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.sizeOf(context);
+    var themeCubit = BlocProvider.of<ThemeCubit>(context);
+    var isDark = themeCubit.themeMode == ThemeMode.dark;
     return Scaffold(
-      drawer: buildDrawer(size: size),
+      drawer: buildDrawer(size: size, themeCubit: themeCubit),
       appBar: buildAppBar(),
       body: SafeArea(
         child: Padding(
@@ -33,12 +38,30 @@ class HomeView extends StatelessWidget {
                   itemCount: AppHelper.categories.length,
                   itemBuilder: (context, index) {
                     if (index % 2 == 0) {
-                      return CategoryWidgetRight(
-                        category: AppHelper.categories[index],
+                      return InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => NewsView()),
+                          );
+                        },
+                        child: CategoryWidgetRight(
+                          isDark: isDark,
+                          category: AppHelper.categories[index],
+                        ),
                       );
                     } else {
-                      return CategoryWidgetLeft(
-                        category: AppHelper.categories[index],
+                      return InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => NewsView()),
+                          );
+                        },
+                        child: CategoryWidgetLeft(
+                          isDark: isDark,
+                          category: AppHelper.categories[index],
+                        ),
                       );
                     }
                   },

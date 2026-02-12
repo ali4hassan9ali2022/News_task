@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news/Core/utils/app_styles.dart';
+import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
 
 buildAppBar() {
   return AppBar(
@@ -9,7 +10,7 @@ buildAppBar() {
   );
 }
 
-buildDrawer({required Size size}) {
+buildDrawer({required Size size, ThemeCubit? themeCubit}) {
   return Drawer(
     backgroundColor: Colors.black,
     child: Column(
@@ -19,7 +20,10 @@ buildDrawer({required Size size}) {
           padding: EdgeInsets.symmetric(vertical: 65),
           decoration: BoxDecoration(color: Colors.white),
           child: Center(
-            child: Text("News App", style: AppStyles.textStyleBold24),
+            child: Text(
+              "News App",
+              style: AppStyles.textStyleBold24.copyWith(color: Colors.black),
+            ),
           ),
         ),
         SizedBox(height: size.height * 0.02),
@@ -40,7 +44,9 @@ buildDrawer({required Size size}) {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     isExpanded: true,
-                    value: "Dark",
+                    value: themeCubit!.themeMode == ThemeMode.light
+                        ? "Light"
+                        : "Dark",
                     dropdownColor: Colors.black,
                     iconEnabledColor: Colors.white,
                     style: const TextStyle(color: Colors.white, fontSize: 18),
@@ -58,14 +64,17 @@ buildDrawer({required Size size}) {
                         value: "Dark",
                         child: Text(
                           "Dark",
-
                           style: AppStyles.textStyleMedium20.copyWith(
                             color: Colors.white,
                           ),
                         ),
                       ),
                     ],
-                    onChanged: (value) {},
+                    onChanged: (value) {
+                      value == "Light"
+                          ? themeCubit.updateTheme(ThemeMode.light)
+                          : themeCubit.updateTheme(ThemeMode.dark);
+                    },
                   ),
                 ),
               ),
