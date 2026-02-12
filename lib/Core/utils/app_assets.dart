@@ -12,4 +12,5 @@ abstract final class AppAssets {
   static const String imagesLogo = "Assets/Images/logo.png";
   static const String lightSplash = "Assets/Images/light_splash.png";
   static const String darkSplash = "Assets/Images/dark_splash.png";
+  static const String lightGeneral = "Assets/Images/light_general.png";
 }
