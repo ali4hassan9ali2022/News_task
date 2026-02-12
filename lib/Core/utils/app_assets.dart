@@ -9,4 +9,7 @@ abstract final class AppAssets {
   static const String imagesSports = "Assets/Images/sports.png";
   static const String imagesTechnology = "Assets/Images/technology.png";
   static const String imagesTest = "Assets/Images/test.png";
+  static const String imagesLogo = "Assets/Images/logo.png";
+  static const String lightSplash = "Assets/Images/light_splash.png";
+  static const String darkSplash = "Assets/Images/dark_splash.png";
 }
