@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:news/Core/Helper/app_helper.dart';
 import 'package:news/Core/utils/app_styles.dart';
+import 'package:news/Features/Home/Widgets/build_home.dart';
 import 'package:news/Features/Home/Widgets/category_widget.dart';
 
 class HomeView extends StatelessWidget {
@@ -10,7 +11,7 @@ class HomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     var size = MediaQuery.sizeOf(context);
     return Scaffold(
-      drawer: Drawer(),
+      drawer: buildDrawer(size: size),
       appBar: buildAppBar(),
       body: SafeArea(
         child: Padding(
@@ -19,7 +20,6 @@ class HomeView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // SizedBox(height: size.height * 0.03), //! 24
                 SizedBox(height: size.height * 0.02), //! 16
                 Text(
                   "Good Morning\nHere is Some News For You",
@@ -53,12 +53,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-
-  buildAppBar() {
-    return AppBar(
-      centerTitle: true,
-      title: Text("Home", style: AppStyles.textStyleMedium20),
-      actions: [IconButton(onPressed: () {}, icon: Icon(Icons.search))],
-    );
-  }
 }
+
+// SizedBox(height: size.height * 0.03), //! 24
