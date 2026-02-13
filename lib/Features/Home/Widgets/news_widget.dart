@@ -4,21 +4,26 @@ import 'package:news/Core/utils/app_styles.dart';
 import 'package:news/Models/News/article_model.dart';
 
 class NewsWidget extends StatelessWidget {
-  const NewsWidget({super.key, required this.articleModel});
+  const NewsWidget({
+    super.key,
+    required this.articleModel,
+    required this.isDark,
+  });
   final ArticleModel articleModel;
+  final bool isDark;
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(8),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black),
+        border: Border.all(color: isDark ? Colors.white : Colors.black),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         children: [
           articleModel.urlToImage == null
-              ? Image.asset(AppAssets.imagesTest, fit: BoxFit.cover)
+              ? Image.asset(AppAssets.imagesTest, fit: BoxFit.fill)
               : Image.network(articleModel.urlToImage ?? ""),
           SizedBox(height: 10),
           Text(
