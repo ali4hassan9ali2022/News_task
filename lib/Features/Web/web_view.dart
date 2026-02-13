@@ -14,7 +14,6 @@ class NewsWebView extends StatelessWidget {
   Widget build(BuildContext context) {
     var size = MediaQuery.sizeOf(context);
     var themeCubit = BlocProvider.of<ThemeCubit>(context);
-    var isDark = themeCubit.themeMode == ThemeMode.dark;
     return BlocProvider(
       create: (_) => WebViewCubit()..init(url),
       child: BlocBuilder<WebViewCubit, WebViewState>(

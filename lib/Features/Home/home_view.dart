@@ -16,11 +16,16 @@ class HomeView extends StatelessWidget {
     var size = MediaQuery.sizeOf(context);
     var themeCubit = BlocProvider.of<ThemeCubit>(context);
     var isDark = themeCubit.themeMode == ThemeMode.dark;
+    // var newsCubit = BlocProvider.of<NewsCubit>(context);
     return BlocProvider(
       create: (context) => NewsCubit(),
       child: Scaffold(
         drawer: buildDrawer(size: size, themeCubit: themeCubit),
-        appBar: buildAppBar(title: "Home"),
+        appBar: buildAppBar(
+          title: "Home",
+          context: context,
+          
+        ),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),

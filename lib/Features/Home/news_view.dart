@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news/Core/Widgets/custom_button.dart';
-import 'package:news/Core/utils/app_assets.dart';
-import 'package:news/Core/utils/app_styles.dart';
 import 'package:news/Cubit/Home_cubit/news_cubit.dart';
 import 'package:news/Cubit/Home_cubit/news_state.dart';
 import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
 import 'package:news/Features/Home/Widgets/build_home.dart';
 import 'package:news/Features/Home/Widgets/news_widget.dart';
 import 'package:news/Features/Web/web_view.dart';
-import 'package:news/Models/News/article_model.dart';
 
 class NewsView extends StatelessWidget {
   const NewsView({super.key});
@@ -22,7 +18,7 @@ class NewsView extends StatelessWidget {
     var newsCubit = BlocProvider.of<NewsCubit>(context);
     return Scaffold(
       drawer: buildDrawer(size: size, themeCubit: themeCubit),
-      appBar: buildAppBar(title: ""),
+      appBar: buildAppBar(title: "", context: context, newsCubit: newsCubit),
       body: BlocConsumer<NewsCubit, NewsState>(
         listener: (context, state) {
           if (state is NewsSourcesSuccess && state.sources.isNotEmpty) {
@@ -145,59 +141,6 @@ class NewsView extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-
-  buildBottomSheet({
-    required bool isDark,
-    required ArticleModel article,
-    Function()? onTap,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
-      child: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: isDark ? Colors.white : Colors.black,
-        ),
-        child: Column(
-          children: [
-            article.urlToImage == null
-                ? Image.asset(AppAssets.imagesTest, fit: BoxFit.cover)
-                : Image.network(
-                    article.urlToImage!,
-                    fit: BoxFit.fill,
-                    height: 200,
-                    width: double.infinity,
-                  ),
-
-            SizedBox(height: 8),
-            Text(
-              article.description ?? "",
-              style: AppStyles.textStyleMedium14.copyWith(
-                color: isDark ? Colors.black : Colors.white,
-              ),
-            ),
-            Expanded(child: SizedBox()),
-            CustomButton(
-              onTap: onTap,
-              width: double.infinity,
-              height: 58,
-              borderRadius: 8,
-              color: isDark ? Colors.black : Colors.white,
-              child: Center(
-                child: Text(
-                  "View Full Articel",
-                  style: AppStyles.textStyleBold16.copyWith(
-                    color: isDark ? Colors.white : Colors.black,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
