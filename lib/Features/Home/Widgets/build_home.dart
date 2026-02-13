@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:news/Core/utils/app_styles.dart';
 import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
 
-buildAppBar() {
+buildAppBar({required String title}) {
   return AppBar(
     centerTitle: true,
-    title: Text("Home", style: AppStyles.textStyleMedium20),
+    title: Text(title, style: AppStyles.textStyleMedium20),
     actions: [IconButton(onPressed: () {}, icon: Icon(Icons.search))],
   );
 }

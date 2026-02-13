@@ -3,9 +3,9 @@ import 'package:news/Models/Sources/source_model.dart';
 class ArticleModel {
   final SourceModel source;
   final String? author;
-  final String title;
+  final String? title;
   final String? description;
-  final String url;
+  final String? url;
   final String? urlToImage;
   final String publishedAt;
   final String? content;

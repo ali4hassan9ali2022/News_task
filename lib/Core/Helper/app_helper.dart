@@ -5,37 +5,37 @@ abstract final class AppHelper {
   static List<CategoryModel> categories = [
     CategoryModel(
       image: AppAssets.imagesGeneral,
-      title: "General",
+      title: "general",
       viewAll: "View All",
     ),
     CategoryModel(
       image: AppAssets.imagesBusniess,
-      title: "Business",
+      title: "business",
       viewAll: "View All",
     ),
     CategoryModel(
       image: AppAssets.imagesSports,
-      title: "Sports",
+      title: "sports",
       viewAll: "View All",
     ),
     CategoryModel(
       image: AppAssets.imagesHealth,
-      title: "Health",
+      title: "health",
       viewAll: "View All",
     ),
     CategoryModel(
       image: AppAssets.imagesTechnology,
-      title: "Technology",
+      title: "technology",
       viewAll: "View All",
     ),
     CategoryModel(
       image: AppAssets.imagesScience,
-      title: "Science",
+      title: "science",
       viewAll: "View All",
     ),
     CategoryModel(
       image: AppAssets.imagesEntertainment,
-      title: "Entertainment",
+      title: "entertainment",
       viewAll: "View All",
     ),
   ];
