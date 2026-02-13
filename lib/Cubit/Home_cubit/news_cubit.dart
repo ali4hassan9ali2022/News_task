@@ -40,7 +40,7 @@ class NewsCubit extends Cubit<NewsState> {
     }
   }
 
-  Future<List<ArticleModel>> getArticles({ required String sourceId}) async {
+  Future<List<ArticleModel>> getArticles({required String sourceId}) async {
     emit(NewsArticlesLoading());
     try {
       Response response = await dio.get(

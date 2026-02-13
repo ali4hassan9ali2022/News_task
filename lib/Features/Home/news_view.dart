@@ -8,6 +8,7 @@ import 'package:news/Cubit/Home_cubit/news_state.dart';
 import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
 import 'package:news/Features/Home/Widgets/build_home.dart';
 import 'package:news/Features/Home/Widgets/news_widget.dart';
+import 'package:news/Features/Web/web_view.dart';
 import 'package:news/Models/News/article_model.dart';
 
 class NewsView extends StatelessWidget {
@@ -22,78 +23,137 @@ class NewsView extends StatelessWidget {
     return Scaffold(
       drawer: buildDrawer(size: size, themeCubit: themeCubit),
       appBar: buildAppBar(title: ""),
-      body: BlocBuilder<NewsCubit, NewsState>(
+      body: BlocConsumer<NewsCubit, NewsState>(
+        listener: (context, state) {
+          if (state is NewsSourcesSuccess && state.sources.isNotEmpty) {
+            newsCubit.getArticles(sourceId: newsCubit.sources[0].id);
+          }
+        },
         builder: (context, state) {
-          if (state is NewsArticlesSuccess || state is NewsSourcesSuccess) {
-            return SafeArea(
-              child: DefaultTabController(
-                length: newsCubit.sources.length,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    children: [
-                      TabBar(
-                        dividerColor: Colors.transparent,
-                        tabAlignment: TabAlignment.start,
-                        labelPadding: EdgeInsets.only(right: 12),
-                        isScrollable: true,
-                        tabs: List.generate(
-                          newsCubit.sources.length,
-                          (index) => Text(newsCubit.sources[index].name),
-                        ),
-                      ),
-                      SizedBox(height: size.height * 0.02),
-                      Expanded(
-                        child: TabBarView(
-                          children: List.generate(newsCubit.sources.length, (
-                            index,
-                          ) {
-                            return ListView.separated(
-                              itemBuilder: (context, articleIndex) => InkWell(
-                                onTap: () {
-                                  showModalBottomSheet(
-                                    backgroundColor: Colors.transparent,
-                                    context: context,
-                                    builder: (context) {
-                                      return buildBottomSheet(
-                                        article:
-                                            newsCubit.articles[articleIndex],
+          if (state is NewsSourcesLoading) {
+            return Expanded(
+              child: const Center(child: CircularProgressIndicator()),
+            );
+          }
 
-                                        isDark: isDark,
+          if (state is NewsSourcesFailure) {
+            return Expanded(
+              child: Center(child: Text("Failed to load sources")),
+            );
+          }
+          if (newsCubit.sources.isEmpty) {
+            return Expanded(
+              child: const Center(child: CircularProgressIndicator()),
+            );
+          }
+          return SafeArea(
+            child: DefaultTabController(
+              length: newsCubit.sources.length,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: [
+                    TabBar(
+                      onTap: (value) {
+                        newsCubit.getArticles(
+                          sourceId: newsCubit.sources[value].id,
+                        );
+                      },
+                      dividerColor: Colors.transparent,
+                      tabAlignment: TabAlignment.start,
+                      labelPadding: EdgeInsets.only(right: 12),
+                      isScrollable: true,
+                      tabs: List.generate(
+                        newsCubit.sources.length,
+                        (index) => Text(newsCubit.sources[index].name),
+                      ),
+                    ),
+                    SizedBox(height: size.height * 0.02),
+                    BlocBuilder<NewsCubit, NewsState>(
+                      builder: (context, state) {
+                        if (state is NewsArticlesSuccess) {
+                          return Expanded(
+                            child: TabBarView(
+                              children: List.generate(newsCubit.sources.length, (
+                                index,
+                              ) {
+                                return ListView.separated(
+                                  itemBuilder: (context, articleIndex) => InkWell(
+                                    onTap: () {
+                                      showModalBottomSheet(
+                                        backgroundColor: Colors.transparent,
+                                        context: context,
+                                        builder: (context) {
+                                          return buildBottomSheet(
+                                            onTap: () {
+                                              if (newsCubit
+                                                          .articles[articleIndex]
+                                                          .url ==
+                                                      null ||
+                                                  newsCubit
+                                                      .articles[articleIndex]
+                                                      .url!
+                                                      .isEmpty) {
+                                                return [];
+                                              }
+
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (_) => NewsWebView(
+                                                    url: newsCubit
+                                                        .articles[articleIndex]
+                                                        .url!,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                            article: newsCubit
+                                                .articles[articleIndex],
+
+                                            isDark: isDark,
+                                          );
+                                        },
                                       );
                                     },
-                                  );
-                                },
-                                child: NewsWidget(
-                                  isDark: isDark,
-                                  articleModel:
-                                      newsCubit.articles[articleIndex],
-                                ),
-                              ),
-                              separatorBuilder: (context, index) =>
-                                  SizedBox(height: 16),
-                              itemCount: newsCubit.articles.length,
-                            );
-                          }),
-                        ),
-                      ),
-                    ],
-                  ),
+                                    child: NewsWidget(
+                                      isDark: isDark,
+                                      articleModel:
+                                          newsCubit.articles[articleIndex],
+                                    ),
+                                  ),
+                                  separatorBuilder: (context, index) =>
+                                      SizedBox(height: 16),
+                                  itemCount: newsCubit.articles.length,
+                                );
+                              }),
+                            ),
+                          );
+                        } else if (state is NewsArticlesFailure ||
+                            newsCubit.articles.isEmpty) {
+                          return Center(child: Text("Not found articles"));
+                        } else {
+                          return Expanded(
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        }
+                      },
+                    ),
+                  ],
                 ),
               ),
-            );
-          } else if (state is NewsArticlesFailure ||
-              state is NewsSourcesFailure) {
-            return Center(child: Text("Something went wrong"));
-          } else {
-            return Center(child: CircularProgressIndicator());
-          }
+            ),
+          );
         },
       ),
     );
   }
 
-  buildBottomSheet({required bool isDark, required ArticleModel article}) {
+  buildBottomSheet({
+    required bool isDark,
+    required ArticleModel article,
+    Function()? onTap,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
       child: Container(
@@ -122,6 +182,7 @@ class NewsView extends StatelessWidget {
             ),
             Expanded(child: SizedBox()),
             CustomButton(
+              onTap: onTap,
               width: double.infinity,
               height: 58,
               borderRadius: 8,
