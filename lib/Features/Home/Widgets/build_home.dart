@@ -1,32 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news/Core/Widgets/custom_button.dart';
 import 'package:news/Core/utils/app_assets.dart';
 import 'package:news/Core/utils/app_styles.dart';
 import 'package:news/Cubit/Home_cubit/news_cubit.dart';
 import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
-import 'package:news/Features/Search/search_view.dart';
 import 'package:news/Models/News/article_model.dart';
 
 buildAppBar({
   required String title,
   required BuildContext context,
   NewsCubit? newsCubit,
+  Function()? onPressed
 }) {
   return AppBar(
     centerTitle: true,
     title: Text(title, style: AppStyles.textStyleMedium20),
     actions: [
       IconButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  BlocProvider.value(value: newsCubit!, child: SearchView()),
-            ),
-          );
-        },
+        onPressed: onPressed,
         icon: Icon(Icons.search),
       ),
     ],
@@ -214,3 +205,6 @@ buildBottomSheet({
     ),
   );
 }
+
+
+

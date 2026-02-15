@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
@@ -21,7 +22,6 @@ class NewsCubit extends Cubit<NewsState> {
   Future<List<SourceModel>> getSources({required String category}) async {
     emit(NewsSourcesLoading());
     try {
-      sources.clear();
       Response response = await dio.get(
         "$_baseUrl/top-headlines/sources?apiKey=$_apiKey&category=$category",
       );
@@ -45,7 +45,6 @@ class NewsCubit extends Cubit<NewsState> {
   Future<List<ArticleModel>> getArticles({required String sourceId}) async {
     emit(NewsArticlesLoading());
     try {
-      articles.clear();
       Response response = await dio.get(
         "$_baseUrl/everything?q=$sourceId&apiKey=$_apiKey",
       );
@@ -69,7 +68,6 @@ class NewsCubit extends Cubit<NewsState> {
   Future<void> searchArticles({required String query}) async {
     emit(NewsArticlesLoading());
     try {
-      articles.clear();
       Response response = await dio.get(
         "$_baseUrl/everything?q=$query&apiKey=$_apiKey",
       );
@@ -82,5 +80,25 @@ class NewsCubit extends Cubit<NewsState> {
       emit(NewsArticlesFailure(e.toString()));
       log(e.toString());
     }
+  }
+
+  Timer? timer;
+  void onSearchChanged({required String query}) {
+    if (timer?.isActive ?? false) timer?.cancel();
+    timer = Timer(Duration(milliseconds: 500), () {
+      if (query.trim().isEmpty) {
+        if (sources.isNotEmpty) {
+          getArticles(sourceId: sources[0].id);
+        }
+      } else {
+        searchArticles(query: query);
+      }
+    });
+  }
+
+  @override
+  Future<void> close() {
+    timer?.cancel();
+    return super.close();
   }
 }

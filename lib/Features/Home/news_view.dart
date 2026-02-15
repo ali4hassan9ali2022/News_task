@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:news/Cubit/Home_cubit/news_cubit.dart';
 import 'package:news/Cubit/Home_cubit/news_state.dart';
 import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
 import 'package:news/Features/Home/Widgets/build_home.dart';
 import 'package:news/Features/Home/Widgets/news_widget.dart';
+import 'package:news/Features/Search/search_view.dart';
 import 'package:news/Features/Web/web_view.dart';
 
 class NewsView extends StatelessWidget {
-  const NewsView({super.key});
-
+  const NewsView({super.key, required this.title});
+  final String title;
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.sizeOf(context);
@@ -18,7 +20,23 @@ class NewsView extends StatelessWidget {
     var newsCubit = BlocProvider.of<NewsCubit>(context);
     return Scaffold(
       drawer: buildDrawer(size: size, themeCubit: themeCubit),
-      appBar: buildAppBar(title: "", context: context, newsCubit: newsCubit),
+      appBar: buildAppBar(
+        title: title,
+        context: context,
+        newsCubit: newsCubit,
+
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => BlocProvider.value(
+                value: BlocProvider.of<NewsCubit>(context),
+                child: SearchView(),
+              ),
+            ),
+          );
+        },
+      ),
       body: BlocConsumer<NewsCubit, NewsState>(
         listener: (context, state) {
           if (state is NewsSourcesSuccess && state.sources.isNotEmpty) {
@@ -27,20 +45,14 @@ class NewsView extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is NewsSourcesLoading) {
-            return Expanded(
-              child: const Center(child: CircularProgressIndicator()),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (state is NewsSourcesFailure) {
-            return Expanded(
-              child: Center(child: Text("Failed to load sources")),
-            );
+            return Center(child: Text("Failed to load sources"));
           }
           if (newsCubit.sources.isEmpty) {
-            return Expanded(
-              child: const Center(child: CircularProgressIndicator()),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
           return SafeArea(
             child: DefaultTabController(
@@ -125,9 +137,6 @@ class NewsView extends StatelessWidget {
                               }),
                             ),
                           );
-                        } else if (state is NewsArticlesFailure ||
-                            newsCubit.articles.isEmpty) {
-                          return Center(child: Text("Not found articles"));
                         } else {
                           return Expanded(
                             child: Center(child: CircularProgressIndicator()),

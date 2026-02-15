@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news/Core/utils/app_assets.dart';
+import 'package:news/Cubit/Theme_cubit.dart/theme_cubit.dart';
 import 'package:news/Features/Home/home_view.dart';
 
 class SplashView extends StatefulWidget {
@@ -19,15 +21,17 @@ class _SplashViewState extends State<SplashView> {
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.sizeOf(context);
+    var themeCubit = BlocProvider.of<ThemeCubit>(context);
+    var isDark = themeCubit.themeMode == ThemeMode.dark;
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 70),
         child: Column(
           children: [
             SizedBox(height: size.height * 0.35),
-            Image.asset(AppAssets.imagesLogo, fit: BoxFit.fill),
+            Image.asset(isDark ? AppAssets.imagesNewsLogo : AppAssets.imagesLogo, fit: BoxFit.fill),
             SizedBox(height: size.height * 0.16),
-            Image.asset(AppAssets.darkSplash),
+            Image.asset(isDark ? AppAssets.lightSplash : AppAssets.darkSplash),
           ],
         ),
       ),
@@ -35,7 +39,7 @@ class _SplashViewState extends State<SplashView> {
   }
 
   buildNavigatorToHome() {
-    Future.delayed(Duration(seconds: 1), () {
+    Future.delayed(Duration(seconds: 2), () {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => HomeView()),

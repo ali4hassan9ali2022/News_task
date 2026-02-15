@@ -26,19 +26,26 @@ class SearchView extends StatelessWidget {
             children: [
               CustomTextFormField(
                 controller: newsCubit.searchController,
-                onChanged: (value) {
-                  newsCubit.searchArticles(query: value);
+                onChanged: (query) {
+                  newsCubit.onSearchChanged(query: query);
                 },
                 suffixIcon: IconButton(
                   onPressed: () {
                     newsCubit.searchController.clear();
-                    newsCubit.searchArticles(query: newsCubit.sources[0].id);
+                    if (newsCubit.sources.isNotEmpty) {
+                      newsCubit.getArticles(
+                        sourceId: newsCubit.sources.first.id,
+                      );
+                    }
                   },
-                  icon: Icon(Icons.cancel_rounded, color: Colors.white),
+                  icon: Icon(
+                    Icons.cancel_rounded,
+                    color: isDark ? Colors.white : Colors.black,
+                  ),
                 ),
                 hintText: "Search",
                 hintStyle: AppStyles.textStyleMedium20.copyWith(
-                  color: Colors.white,
+                  color: isDark ? Colors.white : Colors.black,
                 ),
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(
@@ -55,26 +62,24 @@ class SearchView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: size.height * 0.02),
-              BlocBuilder<NewsCubit, NewsState>(
-                builder: (context, state) {
-                  if (state is NewsArticlesLoading) {
-                    return Expanded(
-                      child: const Center(child: CircularProgressIndicator()),
-                    );
-                  } else if (state is NewsArticlesFailure) {
-                    return Expanded(
-                      child: const Center(child: Text("No articles found")),
-                    );
-                  } else if (state is NewsArticlesSuccess) {
-                    final articles = state.articles;
-                    if (articles.isEmpty) {
-                      return Expanded(
-                        child: const Center(child: Text("No articles found")),
+              Expanded(
+                child: BlocBuilder<NewsCubit, NewsState>(
+                  builder: (context, state) {
+                    if (state is NewsArticlesLoading) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+
+                    if (state is NewsArticlesFailure) {
+                      return Center(
+                        child: Text("Error: ${state.errorMessage}"),
                       );
                     }
-                  }
-                  return Expanded(
-                    child: ListView.separated(
+                    var displayArticles = newsCubit.articles;
+
+                    if (displayArticles.isEmpty) {
+                      return const Center(child: Text("No articles found"));
+                    }
+                    return ListView.separated(
                       itemBuilder: (context, articleIndex) => InkWell(
                         onTap: () {
                           showModalBottomSheet(
@@ -83,10 +88,9 @@ class SearchView extends StatelessWidget {
                             builder: (context) {
                               return buildBottomSheet(
                                 onTap: () {
-                                  if (newsCubit.articles[articleIndex].url ==
+                                  if (displayArticles[articleIndex].url ==
                                           null ||
-                                      newsCubit
-                                          .articles[articleIndex]
+                                      displayArticles[articleIndex]
                                           .url!
                                           .isEmpty) {
                                     return [];
@@ -96,14 +100,12 @@ class SearchView extends StatelessWidget {
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) => NewsWebView(
-                                        url: newsCubit
-                                            .articles[articleIndex]
-                                            .url!,
+                                        url: displayArticles[articleIndex].url!,
                                       ),
                                     ),
                                   );
                                 },
-                                article: newsCubit.articles[articleIndex],
+                                article: displayArticles[articleIndex],
 
                                 isDark: isDark,
                               );
@@ -112,15 +114,15 @@ class SearchView extends StatelessWidget {
                         },
                         child: NewsWidget(
                           isDark: isDark,
-                          articleModel: newsCubit.articles[articleIndex],
+                          articleModel: displayArticles[articleIndex],
                         ),
                       ),
                       separatorBuilder: (context, index) =>
                           SizedBox(height: 16),
-                      itemCount: newsCubit.articles.length,
-                    ),
-                  );
-                },
+                      itemCount: displayArticles.length,
+                    );
+                  },
+                ),
               ),
             ],
           ),
