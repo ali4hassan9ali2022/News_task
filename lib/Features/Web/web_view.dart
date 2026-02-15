@@ -37,7 +37,7 @@ class NewsWebView extends StatelessWidget {
                   if (state is WebViewLoading)
                     const Center(child: CircularProgressIndicator()),
                   if (state is WebViewFailure)
-                    Center(child: Text(state.message)),
+                    Center(child: Text(state.errorMessage)),
                 ],
               ),
             ),

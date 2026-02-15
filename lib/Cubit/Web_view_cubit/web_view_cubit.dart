@@ -14,7 +14,7 @@ class WebViewCubit extends Cubit<WebViewState> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setNavigationDelegate(
         NavigationDelegate(
-          onPageFinished: (_) => emit(WebViewLoaded()),
+          onPageFinished: (_) => emit(WebViewSuccess()),
           onWebResourceError: (error) =>
               emit(WebViewFailure(error.description)),
         ),
